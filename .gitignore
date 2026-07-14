@@ -33,3 +33,4 @@ DerivedData
 project.xcworkspace
 
 ios/Classes/GeneratedDotEnv.m
+macos/Classes/GeneratedDotEnv.m

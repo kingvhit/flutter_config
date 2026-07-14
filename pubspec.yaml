@@ -23,3 +23,5 @@ flutter:
         pluginClass: FlutterConfigPlugin
       ios:
         pluginClass: FlutterConfigPlugin
+      macos:
+        pluginClass: FlutterConfigPlugin
