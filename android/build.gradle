@@ -1,18 +1,16 @@
 group 'com.byneapp.flutter_config'
 version '1.0-SNAPSHOT'
 
-buildscript {
-    ext.kotlin_version = '1.7.20'
-    repositories {
-        google()
-        mavenCentral()
-    }
-
-    dependencies {
-        classpath 'com.android.tools.build:gradle:7.3.1'
-        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
-    }
-}
+// No `buildscript { classpath 'com.android.tools.build:gradle:...' / 'org.jetbrains.kotlin:kotlin-gradle-plugin:...' }`
+// block anymore — migrated to AGP's Built-in Kotlin support (see
+// https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors).
+// The old classpath declarations here (AGP 7.3.1, Kotlin 1.7.20) were
+// vestigial anyway in this Flutter multi-project setup — the ROOT
+// project's `pluginManagement`/plugins block is what actually governs the
+// AGP/Kotlin versions applied across every included module — but they did
+// still supply `$kotlin_version` for the explicit `kotlin-stdlib-jdk7`
+// dependency below, which built-in Kotlin no longer needs (it manages the
+// Kotlin stdlib itself).
 
 rootProject.allprojects {
     repositories {
@@ -22,7 +20,6 @@ rootProject.allprojects {
 }
 
 apply plugin: 'com.android.library'
-apply plugin: 'kotlin-android'
 
 android {
     compileSdkVersion 37
@@ -37,8 +34,4 @@ android {
     lintOptions {
         disable 'InvalidPackage'
     }
-}
-
-dependencies {
-    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
 }
